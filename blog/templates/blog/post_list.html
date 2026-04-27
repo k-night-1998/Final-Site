@@ -1,0 +1,17 @@
+{% extends "blog/base.html" %}
+
+{% block content %}
+
+<h2>Welcome {{ name }}</h2>
+
+<p>This page uses dynamic data from views.py</p>
+
+<h3>Blog Posts</h3>
+
+<ul>
+    {% for post in posts %}
+        <li>{{ post }}</li>
+    {% endfor %}
+</ul>
+
+{% endblock %}
