@@ -1,0 +1,28 @@
+{% block content %}
+
+<h1>{{ post.title }}</h1>
+<p>{{ post.text }}</p>
+
+<a href="{% url 'post_edit' pk=post.pk %}">Edit Post</a>
+
+<hr>
+
+<h2>Comments</h2>
+
+{% for comment in post.comment_set.all %}
+    <p>{{ comment.text }}</p>
+{% empty %}
+    <p>No comments yet.</p>
+{% endfor %}
+
+<hr>
+
+<h3>Add Comment</h3>
+
+<form method="POST">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit">Add Comment</button>
+</form>
+
+{% endblock %}
