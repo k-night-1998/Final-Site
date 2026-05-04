@@ -1,20 +1,24 @@
 from pathlib import Path
 import os
+import dj_database_url
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 
-SECRET_KEY = "django-insecure-change-this-key"
+# 🔐 SECURITY (Heroku-safe)
+SECRET_KEY = os.environ.get("SECRET_KEY")
 
-# 🚀 DEPLOYMENT CHANGE
-DEBUG = False
+# 🚀 DEBUG (safe for deployment)
+DEBUG = os.environ.get("DEBUG", "False") == "True"
 
-# 🚀 DEPLOYMENT READY
+# 🚀 ALLOWED HOSTS (Heroku + local)
 ALLOWED_HOSTS = [
     "127.0.0.1",
     "localhost",
-    ".herokuapp.com"
+    ".herokuapp.com",
+    "intense-refuge-09617-bfc7b525945c.herokuapp.com"
 ]
 
+# 📦 APPS
 INSTALLED_APPS = [
     "django.contrib.admin",
     "django.contrib.auth",
@@ -25,9 +29,10 @@ INSTALLED_APPS = [
     "blog",
 ]
 
+# 🧱 MIDDLEWARE
 MIDDLEWARE = [
     "django.middleware.security.SecurityMiddleware",
-    "whitenoise.middleware.WhiteNoiseMiddleware",  # required for Heroku static files
+    "whitenoise.middleware.WhiteNoiseMiddleware",
     "django.contrib.sessions.middleware.SessionMiddleware",
     "django.middleware.common.CommonMiddleware",
     "django.middleware.csrf.CsrfViewMiddleware",
@@ -38,6 +43,7 @@ MIDDLEWARE = [
 
 ROOT_URLCONF = "mysite.urls"
 
+# 🧾 TEMPLATES
 TEMPLATES = [
     {
         "BACKEND": "django.template.backends.django.DjangoTemplates",
@@ -55,31 +61,31 @@ TEMPLATES = [
 
 WSGI_APPLICATION = "mysite.wsgi.application"
 
+# 🗄 DATABASE (Heroku-ready)
 DATABASES = {
-    "default": {
-        "ENGINE": "django.db.backends.sqlite3",
-        "NAME": BASE_DIR / "db.sqlite3",
-    }
+    "default": dj_database_url.config(
+        default=f"sqlite:///{BASE_DIR / 'db.sqlite3'}"
+    )
 }
 
+# 🔒 PASSWORD VALIDATION
 AUTH_PASSWORD_VALIDATORS = []
 
+# 🌍 INTERNATIONALIZATION
 LANGUAGE_CODE = "en-us"
-
 TIME_ZONE = "UTC"
-
 USE_I18N = True
 USE_TZ = True
 
-# 🚀 STATIC FILES (Heroku requirement)
+# 📁 STATIC FILES (Heroku + WhiteNoise)
 STATIC_URL = "/static/"
 STATICFILES_DIRS = [BASE_DIR / "static"]
 STATIC_ROOT = BASE_DIR / "staticfiles"
 
-# WhiteNoise (IMPORTANT)
 STATICFILES_STORAGE = "whitenoise.storage.CompressedManifestStaticFilesStorage"
 
+# 🔑 DEFAULT PK FIELD
 DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
 
-# 🔐 LOGIN PROTECTION (assignment requirement)
+# 🔐 LOGIN REDIRECT (assignment requirement)
 LOGIN_URL = "/admin/login/"
