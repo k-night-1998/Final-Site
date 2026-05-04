@@ -8,8 +8,12 @@ SECRET_KEY = "django-insecure-change-this-key"
 # 🚀 DEPLOYMENT CHANGE
 DEBUG = False
 
-# 🚀 DEPLOYMENT READY (allows Heroku / any host)
-ALLOWED_HOSTS = ["*"]
+# 🚀 DEPLOYMENT READY
+ALLOWED_HOSTS = [
+    "127.0.0.1",
+    "localhost",
+    ".herokuapp.com"
+]
 
 INSTALLED_APPS = [
     "django.contrib.admin",
@@ -23,10 +27,7 @@ INSTALLED_APPS = [
 
 MIDDLEWARE = [
     "django.middleware.security.SecurityMiddleware",
-
-    # 🚀 REQUIRED FOR DEPLOYMENT STATIC FILES
-    "whitenoise.middleware.WhiteNoiseMiddleware",
-
+    "whitenoise.middleware.WhiteNoiseMiddleware",  # required for Heroku static files
     "django.contrib.sessions.middleware.SessionMiddleware",
     "django.middleware.common.CommonMiddleware",
     "django.middleware.csrf.CsrfViewMiddleware",
@@ -70,12 +71,12 @@ TIME_ZONE = "UTC"
 USE_I18N = True
 USE_TZ = True
 
-# 🚀 STATIC FILES (DEPLOYMENT REQUIRED)
+# 🚀 STATIC FILES (Heroku requirement)
 STATIC_URL = "/static/"
 STATICFILES_DIRS = [BASE_DIR / "static"]
 STATIC_ROOT = BASE_DIR / "staticfiles"
 
-# WhiteNoise storage (important for Heroku)
+# WhiteNoise (IMPORTANT)
 STATICFILES_STORAGE = "whitenoise.storage.CompressedManifestStaticFilesStorage"
 
 DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
